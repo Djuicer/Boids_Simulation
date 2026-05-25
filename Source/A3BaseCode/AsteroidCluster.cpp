@@ -13,6 +13,8 @@ AAsteroidCluster::AAsteroidCluster()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
 	AsteroidHitbox = CreateDefaultSubobject<USphereComponent>(TEXT("Hitbox"));
 	AsteroidHitbox->SetupAttachment(RootComponent);
+	AsteroidHitbox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	AsteroidHitbox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
 }
 
 float AAsteroidCluster::RemoveGold()

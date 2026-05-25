@@ -32,6 +32,7 @@ ABoid::ABoid()
 	PerceptionSensor->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	PerceptionSensor->SetCollisionResponseToAllChannels(ECR_Ignore);
 	PerceptionSensor->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	PerceptionSensor->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Overlap);
 	PerceptionSensor->SetSphereRadius(1000.0f);
 	
 	BoidVelocity = FVector::ZeroVector;
